@@ -20,3 +20,13 @@ Tests: `src/features/tests/authSlice.spec.js`.
 - `extraReducers` stores the fetched notifications when the thunk is fulfilled
 
 Tests: `src/features/tests/notificationsSlice.spec.js` (requests mocked with `jest-mock-axios`).
+
+## Task 3: Courses Slice
+
+`src/features/courses/coursesSlice.js` creates the `courses` slice:
+
+- Initial state: `courses` (empty array)
+- `fetchCourses` async thunk (`courses/fetchCourses`): fetches `courses.json` and returns the courses
+- `extraReducers` stores the fetched courses when the thunk is fulfilled and resets the state when the `logout` action from `authSlice` is dispatched
+
+Tests: `src/features/tests/coursesSlice.spec.js` (requests mocked with `jest-mock-axios`).
