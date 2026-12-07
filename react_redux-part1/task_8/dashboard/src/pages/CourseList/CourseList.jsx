@@ -3,7 +3,7 @@ import WithLogging from '../../components/HOC/WithLogging';
 import CourseListRow from './CourseListRow/CourseListRow';
 
 function CourseList() {
-  const courses = useSelector((state) => state.courses.courses);
+  const courses = useSelector((state) => state.courses.courses) ?? [];
 
   return (
     <div className="relative overflow-x-auto w-4/5 mx-auto my-32">

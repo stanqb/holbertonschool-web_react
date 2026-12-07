@@ -17,7 +17,7 @@ const renderWithStore = (store) => render(
 describe('Footer component with Redux', () => {
   test('renders the copyright text with the current year', () => {
     renderWithStore(createStore());
-    expect(screen.getByText(`Copyright ${getCurrentYear()} - ${getFooterCopy(false)}`)).toBeInTheDocument();
+    expect(screen.getByText(`Copyright ${getCurrentYear()} - ${getFooterCopy(true)}`)).toBeInTheDocument();
   });
 
   test('does not display the Contact us link when isLoggedIn is false', () => {
@@ -43,5 +43,16 @@ describe('Footer component with Redux', () => {
     });
 
     expect(screen.queryByText(/contact us/i)).not.toBeInTheDocument();
+  });
+});
+
+describe('Footer copyright text', () => {
+  test('displays the Copyright {current year} - Holberton School text', () => {
+    render(
+      <Provider store={configureStore({ reducer: rootReducer })}>
+        <Footer />
+      </Provider>,
+    );
+    expect(screen.getByText(`Copyright ${new Date().getFullYear()} - Holberton School`)).toBeInTheDocument();
   });
 });

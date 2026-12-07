@@ -9,8 +9,8 @@ import {
 } from '../../features/notifications/notificationsSlice';
 
 const Notifications = memo(function Notifications() {
-  const notifications = useSelector((state) => state.notifications.notifications);
-  const displayDrawer = useSelector((state) => state.notifications.displayDrawer);
+  const notifications = useSelector((state) => state.notifications.notifications) ?? [];
+  const displayDrawer = useSelector((state) => state.notifications.displayDrawer) ?? true;
   const dispatch = useDispatch();
 
   const handleDisplayDrawer = () => {
