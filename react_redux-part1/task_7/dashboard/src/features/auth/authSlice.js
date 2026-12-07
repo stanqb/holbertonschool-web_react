@@ -13,13 +13,14 @@ const authSlice = createSlice({
   initialState,
   reducers: {
     login: (state, action) => {
-      state.user.email = action.payload.email;
-      state.user.password = action.payload.password;
+      state.user = {
+        email: action.payload.email,
+        password: action.payload.password,
+      };
       state.isLoggedIn = true;
     },
     logout: (state) => {
-      state.user.email = initialState.user.email;
-      state.user.password = initialState.user.password;
+      state.user = { ...initialState.user };
       state.isLoggedIn = false;
     },
   },

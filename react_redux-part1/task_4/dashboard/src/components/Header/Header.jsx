@@ -3,7 +3,8 @@ import holbertonLogo from '../../assets/holberton-logo.jpg';
 import { logout } from '../../features/auth/authSlice';
 
 function Header() {
-  const { isLoggedIn, user } = useSelector((state) => state.auth);
+  const isLoggedIn = useSelector((state) => state.auth.isLoggedIn);
+  const user = useSelector((state) => state.auth.user);
   const dispatch = useDispatch();
 
   const handleLogout = (event) => {
@@ -19,7 +20,7 @@ function Header() {
       </div>
       {isLoggedIn && (
         <section id="logoutSection" className="px-3 -mt-6 mb-6">
-          Welcome {user.email}{' '}
+          Welcome <strong>{user?.email}</strong>{' '}
           <a href="#" className="italic cursor-pointer" onClick={handleLogout}>(logout)</a>
         </section>
       )}

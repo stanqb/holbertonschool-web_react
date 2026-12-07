@@ -65,3 +65,20 @@ describe('Header welcome message', () => {
     expect(screen.getByText('student@holberton.com')).toBeInTheDocument();
   });
 });
+
+describe('Header with a mock store containing only isLoggedIn', () => {
+  test('renders the logout link when isLoggedIn is set to true', () => {
+    const store = configureStore({
+      reducer: rootReducer,
+      preloadedState: { auth: { isLoggedIn: true } },
+    });
+    render(
+      <Provider store={store}>
+        <Header />
+      </Provider>,
+    );
+    expect(screen.getByText(/\(logout\)/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByText(/\(logout\)/i));
+    expect(store.getState().auth.isLoggedIn).toBe(false);
+  });
+});
