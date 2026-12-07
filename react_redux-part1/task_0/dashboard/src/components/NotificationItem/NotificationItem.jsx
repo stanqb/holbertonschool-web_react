@@ -13,6 +13,7 @@ const NotificationItem = memo(function NotificationItem({
   const colorClass = type === 'urgent'
     ? 'text-[color:var(--urgent-notification-item)]'
     : 'text-[color:var(--default-notification-item)]';
+  const colorStyle = { color: type === 'urgent' ? 'red' : 'blue' };
 
   const handleClick = () => {
     if (markAsRead) {
@@ -24,6 +25,7 @@ const NotificationItem = memo(function NotificationItem({
     return (
       <li
         className={`${colorClass} ${mobileClass}`}
+        style={colorStyle}
         data-notification-type={type}
         dangerouslySetInnerHTML={html}
         onClick={handleClick}
@@ -32,7 +34,7 @@ const NotificationItem = memo(function NotificationItem({
   }
 
   return (
-    <li className={`${colorClass} ${mobileClass}`} data-notification-type={type} onClick={handleClick}>
+    <li className={`${colorClass} ${mobileClass}`} style={colorStyle} data-notification-type={type} onClick={handleClick}>
       {value}
     </li>
   );

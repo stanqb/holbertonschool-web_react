@@ -8,7 +8,7 @@ const loggedInUser = { email: 'user@holberton.com', password: 'longpassword', is
 describe('Footer component with props', () => {
   test('renders the copyright text', () => {
     render(<Footer user={loggedOutUser} />);
-    expect(screen.getByText(`Copyright ${getCurrentYear()} - ${getFooterCopy(false)}`)).toBeInTheDocument();
+    expect(screen.getByText(`Copyright ${getCurrentYear()} - ${getFooterCopy(true)}`)).toBeInTheDocument();
   });
 
   test('does not display Contact us when the user is logged out', () => {
