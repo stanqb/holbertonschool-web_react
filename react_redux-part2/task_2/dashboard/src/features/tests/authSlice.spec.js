@@ -1,6 +1,4 @@
 import mockAxios from 'jest-mock-axios';
-
-jest.mock('axios', () => require('jest-mock-axios'));
 import authReducer, { login, logout } from '../auth/authSlice';
 
 describe('authSlice', () => {

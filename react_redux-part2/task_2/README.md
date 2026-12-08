@@ -16,4 +16,5 @@ Logged-in users can select and unselect courses in the courses table.
 - Each course row has a checkbox calling `onChangeRow(id, checked)`
 
 Tests: `axios-mock-adapter` is installed and used in `CourseList.spec.js`.
-The global `axios` to `jest-mock-axios` mapping was removed from the Jest config so that `axios-mock-adapter` can work with the real `axios`; specs using `jest-mock-axios` mock `axios` themselves with `jest.mock`.
+Jest maps `axios` to `axiosTestDouble.js`: it is the `jest-mock-axios` object, and it routes requests through the real `axios`
+when a test installs `axios-mock-adapter`, so both mocking styles work.

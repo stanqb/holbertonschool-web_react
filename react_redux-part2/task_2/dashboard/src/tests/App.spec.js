@@ -5,8 +5,6 @@ import { Provider } from 'react-redux';
 import { configureStore } from '@reduxjs/toolkit';
 import { StyleSheet, css } from 'aphrodite';
 import mockAxios from 'jest-mock-axios';
-
-jest.mock('axios', () => require('jest-mock-axios'));
 import rootReducer from '../app/rootReducer';
 import App from '../App';
 

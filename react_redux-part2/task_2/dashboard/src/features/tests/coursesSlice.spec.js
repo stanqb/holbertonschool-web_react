@@ -1,6 +1,4 @@
 import mockAxios from 'jest-mock-axios';
-
-jest.mock('axios', () => require('jest-mock-axios'));
 import coursesReducer, { fetchCourses, selectCourse, unSelectCourse } from '../courses/coursesSlice';
 import { logout } from '../auth/authSlice';
 
